@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Layer graph, tiled pixel store, compositor, command history. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Implement bounded RGBA tiles, source-over alpha composition with documented rounding; copy-on-write dirty tiles and undo commands.
+
+### Executable acceptance workload
+Compose synthetic layers, apply crop/transform, undo and compare pixel oracle; reject excessive image size.
+
+### Formal obligations
+Pixel equivalence for supported operators, bounds and undo invariants. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Megapixels/sec, dirty-tile cost and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
